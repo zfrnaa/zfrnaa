@@ -18,7 +18,8 @@ const THEMES = {
     subtle: "#8b949e",
     accent: "#f59e0b",
     accentInk: "#0d1117",
-    merged: "#b88cff",
+    info: "#79c0ff",
+    merged: "#3fb950",
     waveHi: "#f59e0b",
     waveMid: "#b45309",
     waveLow: "#21262d",
@@ -34,7 +35,8 @@ const THEMES = {
     subtle: "#59636e",
     accent: "#d97706",
     accentInk: "#ffffff",
-    merged: "#8250df",
+    info: "#0969da",
+    merged: "#1a7f37",
     waveHi: "#d97706",
     waveMid: "#f59e0b",
     waveLow: "#d0d7de",
@@ -209,7 +211,7 @@ function renderHero(t, stats) {
   <!-- Left Identity Column -->
   <line x1="452" y1="121" x2="452" y2="339" stroke="${t.border}"/>
   <text x="20" y="168" font-family="${FONT_SANS}" font-size="38" font-weight="700" fill="${t.text}" letter-spacing="-1.2">Rann</text>
-  <text x="20" y="194" font-family="${FONT_SANS}" font-size="15.5" font-weight="600" fill="${t.text}">Software AI Engineer · UI/UX Designer</text>
+  <text x="20" y="194" font-family="${FONT_SANS}" font-size="15.5" font-weight="600" fill="${t.accent}">Software AI Engineer <tspan fill="${t.subtle}">·</tspan> <tspan fill="${t.info}">UI/UX Designer</tspan></text>
   <text x="20" y="218" font-family="${FONT_SANS}" font-size="13.5" fill="${t.muted}">Designing autonomous agentic workflows, scalable</text>
   <text x="20" y="237" font-family="${FONT_SANS}" font-size="13.5" fill="${t.muted}">backends &amp; human-centered UI — Code and UI for love.</text>
 
@@ -230,12 +232,12 @@ function renderHero(t, stats) {
 
   <!-- Cell 2 -->
   <text x="624" y="148" font-family="${FONT_MONO}" font-size="11" font-weight="700" fill="${t.subtle}" letter-spacing="0.6">OSS IMPACT</text>
-  <text x="624" y="186" font-family="${FONT_SANS}" font-size="24" font-weight="700" fill="${t.text}">${esc(stats.mergedPrs)}+ PRs</text>
+  <text x="624" y="186" font-family="${FONT_SANS}" font-size="24" font-weight="700" fill="${t.accent}">${esc(stats.mergedPrs)}+ PRs</text>
   <text x="624" y="208" font-family="${FONT_MONO}" font-size="11.5" fill="${t.muted}">merged in OSS</text>
 
   <!-- Cell 3 -->
   <text x="470" y="256" font-family="${FONT_MONO}" font-size="11" font-weight="700" fill="${t.subtle}" letter-spacing="0.6">FOCUS</text>
-  <text x="470" y="294" font-family="${FONT_SANS}" font-size="21" font-weight="700" fill="${t.text}">Agents · UI</text>
+  <text x="470" y="294" font-family="${FONT_SANS}" font-size="21" font-weight="700" fill="${t.info}">Agents · UI</text>
   <text x="470" y="316" font-family="${FONT_MONO}" font-size="11.5" fill="${t.muted}">LangGraph · WinUI</text>
 
   <!-- Cell 4 -->
@@ -262,7 +264,7 @@ function renderWorkCard(t, item) {
 
   <!-- Footer -->
   <line x1="1" y1="159" x2="379" y2="159" stroke="${t.border}"/>
-  <text x="14" y="187" font-family="${FONT_MONO}" font-size="12" fill="${t.muted}">${esc(item.stack)}</text>
+  <text x="14" y="187" font-family="${FONT_MONO}" font-size="12" fill="${t.info}">${esc(item.stack)}</text>
   <rect x="278" y="170" width="88" height="24" fill="${t.accent}"/>
   <text x="322" y="186" text-anchor="middle" font-family="${FONT_MONO}" font-size="11.5" font-weight="700" fill="${t.accentInk}">${esc(item.cta)}</text>
 </svg>`;
@@ -314,7 +316,7 @@ async function main() {
       slug: "deskpilot-agent",
       tag: `AI AGENT · ★ ${stats.starsDeskPilot}`,
       title: "DeskPilot Agent",
-      line1: "Autonomous desktop &amp; workspace orchestrator",
+      line1: "Autonomous desktop & workspace orchestrator",
       line2: "for on-boot diagnostics, schedule triage, and",
       line3: "stateful multi-step LangGraph workflows.",
       stack: "Python · LangGraph · LangSmith",
@@ -335,9 +337,9 @@ async function main() {
       id: "myuthm",
       slug: "myuthm-tvet",
       tag: "PREVIOUS WORK",
-      title: "MyUTHM &amp; TVET Ecosystem",
+      title: "MyUTHM & TVET Ecosystem",
       line1: "Digitized academic QA workflows across 100+",
-      line2: "courses and led usability research &amp; mobile",
+      line2: "courses and led usability research & mobile",
       line3: "information architecture overhaul.",
       stack: "React · Flutter · Firebase · Figma",
       cta: "CASE STUDY",
@@ -346,8 +348,8 @@ async function main() {
       id: "kursus",
       slug: "kursus-git-github",
       tag: `COMMUNITY · ★ ${stats.starsKursus}`,
-      title: "Kursus Git &amp; GitHub (BM)",
-      line1: "Interactive 9-chapter Git &amp; GitHub guide in",
+      title: "Kursus Git & GitHub (BM)",
+      line1: "Interactive 9-chapter Git & GitHub guide in",
       line2: "Bahasa Melayu for IT students, with HTML/CSS",
       line3: "portfolio templates and PDF cheatsheet.",
       stack: "HTML · CSS · Open Education",
