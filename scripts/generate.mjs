@@ -14,11 +14,11 @@ const THEMES = {
     surface2: "#11161f",
     border: "#21262d",
     text: "#f0f6fc",
-    muted: "#8b949e",
-    subtle: "#6e7681",
+    muted: "#b1bac4",
+    subtle: "#8b949e",
     accent: "#f59e0b",
     accentInk: "#0d1117",
-    merged: "#a371f7",
+    merged: "#b88cff",
     waveHi: "#f59e0b",
     waveMid: "#b45309",
     waveLow: "#21262d",
@@ -30,8 +30,8 @@ const THEMES = {
     surface2: "#eef1f5",
     border: "#d0d7de",
     text: "#1f2328",
-    muted: "#59636e",
-    subtle: "#6e7781",
+    muted: "#424a53",
+    subtle: "#59636e",
     accent: "#d97706",
     accentInk: "#ffffff",
     merged: "#8250df",
@@ -196,73 +196,75 @@ function buildKLSkyline(t) {
 }
 
 function renderHero(t, stats) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="334" viewBox="0 0 900 334" role="img" aria-label="Rann (@zfrnaa) — Software AI Engineer and UI/UX Designer">
-  <rect x="0.5" y="0.5" width="899" height="333" fill="${t.surface}" stroke="${t.border}"/>
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340" role="img" aria-label="Rann (@zfrnaa) — Software AI Engineer and UI/UX Designer">
+  <rect x="0.5" y="0.5" width="759" height="339" fill="${t.surface}" stroke="${t.border}"/>
   <!-- Top Wave Canvas -->
-  <rect x="1" y="1" width="898" height="122" fill="${t.bg}"/>
-  <line x1="1" y1="123" x2="899" y2="123" stroke="${t.border}"/>
-  <text x="20" y="23" font-family="${FONT_MONO}" font-size="11" fill="${t.muted}" letter-spacing="0.5">zfrnaa <tspan fill="${t.accent}" font-weight="700">■ SHIPPING</tspan></text>
-  ${buildKLSkyline(t)}
+  <rect x="1" y="1" width="758" height="120" fill="${t.bg}"/>
+  <line x1="1" y1="121" x2="759" y2="121" stroke="${t.border}"/>
+  <text x="18" y="23" font-family="${FONT_MONO}" font-size="12" fill="${t.muted}" letter-spacing="0.5">zfrnaa <tspan fill="${t.accent}" font-weight="700">■ SHIPPING</tspan></text>
+  <svg x="0" y="0" width="760" height="120" viewBox="0 0 900 120" preserveAspectRatio="xMidYMid slice">
+    ${buildKLSkyline(t)}
+  </svg>
 
   <!-- Left Identity Column -->
-  <line x1="530" y1="123" x2="530" y2="333" stroke="${t.border}"/>
-  <text x="24" y="172" font-family="${FONT_SANS}" font-size="40" font-weight="700" fill="${t.text}" letter-spacing="-1.5">Rann</text>
-  <text x="24" y="196" font-family="${FONT_SANS}" font-size="14.5" font-weight="600" fill="${t.text}">Software AI Engineer · UI/UX Designer</text>
-  <text x="24" y="218" font-family="${FONT_SANS}" font-size="13" fill="${t.muted}">Designing autonomous agentic workflows, scalable backends,</text>
-  <text x="24" y="236" font-family="${FONT_SANS}" font-size="13" fill="${t.muted}">and human-centered interfaces — Code and UI for love.</text>
+  <line x1="452" y1="121" x2="452" y2="339" stroke="${t.border}"/>
+  <text x="20" y="168" font-family="${FONT_SANS}" font-size="38" font-weight="700" fill="${t.text}" letter-spacing="-1.2">Rann</text>
+  <text x="20" y="194" font-family="${FONT_SANS}" font-size="15.5" font-weight="600" fill="${t.text}">Software AI Engineer · UI/UX Designer</text>
+  <text x="20" y="218" font-family="${FONT_SANS}" font-size="13.5" fill="${t.muted}">Designing autonomous agentic workflows, scalable</text>
+  <text x="20" y="237" font-family="${FONT_SANS}" font-size="13.5" fill="${t.muted}">backends &amp; human-centered UI — Code and UI for love.</text>
 
-  <line x1="24" y1="258" x2="506" y2="258" stroke="${t.border}"/>
-  <text x="24" y="280" font-family="${FONT_MONO}" font-size="11" fill="${t.subtle}">MISSION</text>
-  <text x="96" y="280" font-family="${FONT_MONO}" font-size="11.5" fill="${t.text}">Autonomous Financial Agents (AR &amp; AP Reconciliation)</text>
-  <text x="24" y="302" font-family="${FONT_MONO}" font-size="11" fill="${t.subtle}">STATUS</text>
-  <text x="96" y="302" font-family="${FONT_MONO}" font-size="11.5" fill="${t.text}">Open to Engineering &amp; Product Design collaborations</text>
+  <line x1="20" y1="258" x2="432" y2="258" stroke="${t.border}"/>
+  <text x="20" y="282" font-family="${FONT_MONO}" font-size="11.5" font-weight="700" fill="${t.subtle}">MISSION</text>
+  <text x="90" y="282" font-family="${FONT_MONO}" font-size="12" fill="${t.text}">Autonomous Financial Agents (AR &amp; AP)</text>
+  <text x="20" y="306" font-family="${FONT_MONO}" font-size="11.5" font-weight="700" fill="${t.subtle}">STATUS</text>
+  <text x="90" y="306" font-family="${FONT_MONO}" font-size="12" fill="${t.text}">Open to Engineering &amp; Design roles</text>
 
   <!-- Right 2x2 Telemetry Grid -->
-  <line x1="715" y1="123" x2="715" y2="333" stroke="${t.border}"/>
-  <line x1="530" y1="228" x2="899" y2="228" stroke="${t.border}"/>
+  <line x1="606" y1="121" x2="606" y2="339" stroke="${t.border}"/>
+  <line x1="452" y1="230" x2="759" y2="230" stroke="${t.border}"/>
 
   <!-- Cell 1 -->
-  <text x="550" y="148" font-family="${FONT_MONO}" font-size="10" fill="${t.subtle}" letter-spacing="0.8">REPOSITORIES</text>
-  <text x="550" y="186" font-family="${FONT_SANS}" font-size="22" font-weight="700" fill="${t.text}">${esc(stats.publicRepos)}</text>
-  <text x="550" y="206" font-family="${FONT_MONO}" font-size="10.5" fill="${t.muted}">public repos</text>
+  <text x="470" y="148" font-family="${FONT_MONO}" font-size="11" font-weight="700" fill="${t.subtle}" letter-spacing="0.6">REPOSITORIES</text>
+  <text x="470" y="186" font-family="${FONT_SANS}" font-size="24" font-weight="700" fill="${t.text}">${esc(stats.publicRepos)}</text>
+  <text x="470" y="208" font-family="${FONT_MONO}" font-size="11.5" fill="${t.muted}">public repos</text>
 
   <!-- Cell 2 -->
-  <text x="735" y="148" font-family="${FONT_MONO}" font-size="10" fill="${t.subtle}" letter-spacing="0.8">OSS IMPACT</text>
-  <text x="735" y="186" font-family="${FONT_SANS}" font-size="22" font-weight="700" fill="${t.text}">${esc(stats.mergedPrs)}+ PRs</text>
-  <text x="735" y="206" font-family="${FONT_MONO}" font-size="10.5" fill="${t.muted}">merged across OSS</text>
+  <text x="624" y="148" font-family="${FONT_MONO}" font-size="11" font-weight="700" fill="${t.subtle}" letter-spacing="0.6">OSS IMPACT</text>
+  <text x="624" y="186" font-family="${FONT_SANS}" font-size="24" font-weight="700" fill="${t.text}">${esc(stats.mergedPrs)}+ PRs</text>
+  <text x="624" y="208" font-family="${FONT_MONO}" font-size="11.5" fill="${t.muted}">merged in OSS</text>
 
   <!-- Cell 3 -->
-  <text x="550" y="253" font-family="${FONT_MONO}" font-size="10" fill="${t.subtle}" letter-spacing="0.8">FOCUS</text>
-  <text x="550" y="291" font-family="${FONT_SANS}" font-size="20" font-weight="700" fill="${t.text}">Agents · UI</text>
-  <text x="550" y="311" font-family="${FONT_MONO}" font-size="10.5" fill="${t.muted}">LangGraph · WinUI</text>
+  <text x="470" y="256" font-family="${FONT_MONO}" font-size="11" font-weight="700" fill="${t.subtle}" letter-spacing="0.6">FOCUS</text>
+  <text x="470" y="294" font-family="${FONT_SANS}" font-size="21" font-weight="700" fill="${t.text}">Agents · UI</text>
+  <text x="470" y="316" font-family="${FONT_MONO}" font-size="11.5" fill="${t.muted}">LangGraph · WinUI</text>
 
   <!-- Cell 4 -->
-  <text x="735" y="253" font-family="${FONT_MONO}" font-size="10" fill="${t.subtle}" letter-spacing="0.8">LOCATION</text>
-  <text x="735" y="291" font-family="${FONT_SANS}" font-size="20" font-weight="700" fill="${t.text}">MYT +08</text>
-  <text x="735" y="311" font-family="${FONT_MONO}" font-size="10.5" fill="${t.muted}">Kuala Lumpur</text>
+  <text x="624" y="256" font-family="${FONT_MONO}" font-size="11" font-weight="700" fill="${t.subtle}" letter-spacing="0.6">LOCATION</text>
+  <text x="624" y="294" font-family="${FONT_SANS}" font-size="21" font-weight="700" fill="${t.text}">MYT +08</text>
+  <text x="624" y="316" font-family="${FONT_MONO}" font-size="11.5" fill="${t.muted}">Kuala Lumpur</text>
 </svg>`;
 }
 
 function renderWorkCard(t, item) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="440" height="196" viewBox="0 0 440 196" role="img" aria-label="${esc(item.title)}">
-  <rect x="0.5" y="0.5" width="439" height="195" fill="${t.surface}" stroke="${t.border}"/>
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="380" height="206" viewBox="0 0 380 206" role="img" aria-label="${esc(item.title)}">
+  <rect x="0.5" y="0.5" width="379" height="205" fill="${t.surface}" stroke="${t.border}"/>
   <!-- Top Bar -->
-  <line x1="1" y1="34" x2="439" y2="34" stroke="${t.border}"/>
-  <text x="16" y="21" font-family="${FONT_MONO}" font-size="11" fill="${t.muted}">${esc(item.slug)}</text>
-  <text x="424" y="21" text-anchor="end" font-family="${FONT_MONO}" font-size="11" font-weight="700" fill="${t.accent}">${esc(item.tag)}</text>
+  <line x1="1" y1="36" x2="379" y2="36" stroke="${t.border}"/>
+  <text x="14" y="23" font-family="${FONT_MONO}" font-size="12" fill="${t.muted}">${esc(item.slug)}</text>
+  <text x="366" y="23" text-anchor="end" font-family="${FONT_MONO}" font-size="11.5" font-weight="700" fill="${t.accent}">${esc(item.tag)}</text>
 
   <!-- Middle Body -->
-  <rect x="1" y="35" width="438" height="117" fill="${t.surface2}"/>
-  <text x="16" y="64" font-family="${FONT_SANS}" font-size="18" font-weight="700" fill="${t.text}" letter-spacing="-0.3">${esc(item.title)}</text>
-  <text x="16" y="88" font-family="${FONT_SANS}" font-size="12.5" fill="${t.muted}">${esc(item.line1)}</text>
-  <text x="16" y="107" font-family="${FONT_SANS}" font-size="12.5" fill="${t.muted}">${esc(item.line2)}</text>
-  <text x="16" y="126" font-family="${FONT_SANS}" font-size="12.5" fill="${t.muted}">${esc(item.line3)}</text>
+  <rect x="1" y="37" width="378" height="122" fill="${t.surface2}"/>
+  <text x="14" y="66" font-family="${FONT_SANS}" font-size="19" font-weight="700" fill="${t.text}" letter-spacing="-0.3">${esc(item.title)}</text>
+  <text x="14" y="92" font-family="${FONT_SANS}" font-size="13.5" fill="${t.muted}">${esc(item.line1)}</text>
+  <text x="14" y="112" font-family="${FONT_SANS}" font-size="13.5" fill="${t.muted}">${esc(item.line2)}</text>
+  <text x="14" y="132" font-family="${FONT_SANS}" font-size="13.5" fill="${t.muted}">${esc(item.line3)}</text>
 
   <!-- Footer -->
-  <line x1="1" y1="152" x2="439" y2="152" stroke="${t.border}"/>
-  <text x="16" y="178" font-family="${FONT_MONO}" font-size="11" fill="${t.muted}">${esc(item.stack)}</text>
-  <rect x="338" y="162" width="86" height="22" fill="${t.accent}"/>
-  <text x="381" y="177" text-anchor="middle" font-family="${FONT_MONO}" font-size="10.5" font-weight="700" fill="${t.accentInk}">${esc(item.cta)}</text>
+  <line x1="1" y1="159" x2="379" y2="159" stroke="${t.border}"/>
+  <text x="14" y="187" font-family="${FONT_MONO}" font-size="12" fill="${t.muted}">${esc(item.stack)}</text>
+  <rect x="278" y="170" width="88" height="24" fill="${t.accent}"/>
+  <text x="322" y="186" text-anchor="middle" font-family="${FONT_MONO}" font-size="11.5" font-weight="700" fill="${t.accentInk}">${esc(item.cta)}</text>
 </svg>`;
 }
 
@@ -312,9 +314,9 @@ async function main() {
       slug: "deskpilot-agent",
       tag: `AI AGENT · ★ ${stats.starsDeskPilot}`,
       title: "DeskPilot Agent",
-      line1: "Autonomous desktop & workspace orchestrator for on-boot",
-      line2: "diagnostics, schedule triage, and stateful multi-step",
-      line3: "LangGraph workflows with trace observability.",
+      line1: "Autonomous desktop &amp; workspace orchestrator",
+      line2: "for on-boot diagnostics, schedule triage, and",
+      line3: "stateful multi-step LangGraph workflows.",
       stack: "Python · LangGraph · LangSmith",
       cta: "VIEW REPO",
     },
@@ -323,9 +325,9 @@ async function main() {
       slug: "enterprise-5g",
       tag: "PREVIOUS WORK",
       title: "Enterprise 5G Visualizer",
-      line1: "Automated internal telecom mediation data pipelines and",
-      line2: "interactive geospatial node visualization dashboards",
-      line3: "for enterprise network engineering teams.",
+      line1: "Automated telecom mediation data pipelines",
+      line2: "and interactive geospatial node visualization",
+      line3: "dashboards for network engineering teams.",
       stack: "Java · PostgreSQL · Leaflet.js",
       cta: "CASE STUDY",
     },
@@ -333,10 +335,10 @@ async function main() {
       id: "myuthm",
       slug: "myuthm-tvet",
       tag: "PREVIOUS WORK",
-      title: "MyUTHM & TVET Ecosystem",
-      line1: "Digitized academic quality assessment workflows across",
-      line2: "100+ courses and led data-driven usability research &",
-      line3: "mobile information architecture overhaul.",
+      title: "MyUTHM &amp; TVET Ecosystem",
+      line1: "Digitized academic QA workflows across 100+",
+      line2: "courses and led usability research &amp; mobile",
+      line3: "information architecture overhaul.",
       stack: "React · Flutter · Firebase · Figma",
       cta: "CASE STUDY",
     },
@@ -344,10 +346,10 @@ async function main() {
       id: "kursus",
       slug: "kursus-git-github",
       tag: `COMMUNITY · ★ ${stats.starsKursus}`,
-      title: "Kursus Git & GitHub (BM)",
-      line1: "Interactive 9-chapter Git & GitHub guide in Bahasa Melayu",
-      line2: "for IT students and new developers, complete with",
-      line3: "HTML/CSS portfolio templates and PDF cheatsheet.",
+      title: "Kursus Git &amp; GitHub (BM)",
+      line1: "Interactive 9-chapter Git &amp; GitHub guide in",
+      line2: "Bahasa Melayu for IT students, with HTML/CSS",
+      line3: "portfolio templates and PDF cheatsheet.",
       stack: "HTML · CSS · Open Education",
       cta: "VIEW REPO",
     },
