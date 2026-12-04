@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="206" viewBox="0 0 380 206" role="img" aria-label="Enterprise 5G Visualizer">
+  <rect x="0.5" y="0.5" width="379" height="205" fill="#f6f8fa" stroke="#d0d7de"/>
+  <!-- Top Bar -->
+  <line x1="1" y1="36" x2="379" y2="36" stroke="#d0d7de"/>
+  <text x="14" y="23" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#424a53">enterprise-5g</text>
+  <text x="366" y="23" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" fill="#d97706">PREVIOUS WORK</text>
+
+  <!-- Middle Body -->
+  <rect x="1" y="37" width="378" height="122" fill="#eef1f5"/>
+  <text x="14" y="66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#1f2328" letter-spacing="-0.3">Enterprise 5G Visualizer</text>
+  <text x="14" y="92" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13.5" fill="#424a53">Automated telecom mediation data pipelines</text>
+  <text x="14" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13.5" fill="#424a53">and interactive geospatial node visualization</text>
+  <text x="14" y="132" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13.5" fill="#424a53">dashboards for network engineering teams.</text>
+
+  <!-- Footer -->
+  <line x1="1" y1="159" x2="379" y2="159" stroke="#d0d7de"/>
+  <text x="14" y="187" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#0969da">Java · PostgreSQL · Leaflet.js</text>
+  <rect x="278" y="170" width="88" height="24" fill="#d97706"/>
+  <text x="322" y="186" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" fill="#ffffff">CASE STUDY</text>
+</svg>
