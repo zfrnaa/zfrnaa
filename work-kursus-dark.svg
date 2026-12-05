@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="206" viewBox="0 0 380 206" role="img" aria-label="Kursus Git &amp; GitHub (BM)">
+  <rect x="0.5" y="0.5" width="379" height="205" fill="#0b0f15" stroke="#21262d"/>
+  <!-- Top Bar -->
+  <line x1="1" y1="36" x2="379" y2="36" stroke="#21262d"/>
+  <text x="14" y="23" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#b1bac4">kursus-git-github</text>
+  <text x="366" y="23" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" fill="#f59e0b">COMMUNITY · ★ 7</text>
+
+  <!-- Middle Body -->
+  <rect x="1" y="37" width="378" height="122" fill="#11161f"/>
+  <text x="14" y="66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#f0f6fc" letter-spacing="-0.3">Kursus Git &amp; GitHub (BM)</text>
+  <text x="14" y="92" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13.5" fill="#b1bac4">Interactive 9-chapter Git &amp; GitHub guide in</text>
+  <text x="14" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13.5" fill="#b1bac4">Bahasa Melayu for IT students, with HTML/CSS</text>
+  <text x="14" y="132" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13.5" fill="#b1bac4">portfolio templates and PDF cheatsheet.</text>
+
+  <!-- Footer -->
+  <line x1="1" y1="159" x2="379" y2="159" stroke="#21262d"/>
+  <text x="14" y="187" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#79c0ff">HTML · CSS · Open Education</text>
+  <rect x="278" y="170" width="88" height="24" fill="#f59e0b"/>
+  <text x="322" y="186" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" fill="#0d1117">VIEW REPO</text>
+</svg>
