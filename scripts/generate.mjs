@@ -343,23 +343,31 @@ function renderHero(t, stats) {
 </svg>`;
 }
 
-function renderWorkRow(t, item) {
+function renderWorkRow(t, item, isLast) {
+  const h = isLast ? 84 : 74;
   const bg = item.active ? t.rowActive : t.surface;
   const stroke = item.active ? t.borderStrong : t.border;
   const dotFill = item.dot === "accent" ? t.accent : item.dot === "info" ? t.info : t.subtle;
   const keyW = item.keyVariant === "muted" ? 86 : item.keyVariant === "active" ? 74 : 42;
-  const keyX = 702 - keyW;
+  const keyX = 692 - keyW;
   const metaX = keyX - 12;
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="72" viewBox="0 0 720 72" role="img" aria-label="${esc(item.title)}">
-  <rect x="0.5" y="0.5" width="719" height="71" rx="7" fill="${bg}" stroke="${stroke}"/>
-  <rect x="16" y="19" width="8" height="8" rx="2" fill="${dotFill}"/>
-  <text x="33" y="28" font-family="${FONT_SANS}" font-size="16" font-weight="700" fill="${t.text}" letter-spacing="-0.2">${esc(item.title)}</text>
-  <text x="${metaX}" y="27" text-anchor="end" font-family="${FONT_MONO}" font-size="12" fill="${t.info}" font-weight="600">${esc(item.stack)}${
+  const outerPath = isLast
+    ? `<path d="M 0.5 0 L 0.5 ${h - 10.5} Q 0.5 ${h - 0.5} 10.5 ${h - 0.5} L 709.5 ${h - 0.5} Q 719.5 ${h - 0.5} 719.5 ${h - 10.5} L 719.5 0" fill="${t.bg}" stroke="${t.borderStrong}"/>`
+    : `<rect x="0.5" y="0" width="719" height="${h}" fill="${t.bg}"/>
+  <line x1="0.5" y1="0" x2="0.5" y2="${h}" stroke="${t.borderStrong}"/>
+  <line x1="719.5" y1="0" x2="719.5" y2="${h}" stroke="${t.borderStrong}"/>`;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="${h}" viewBox="0 0 720 ${h}" role="img" aria-label="${esc(item.title)}">
+  ${outerPath}
+  <rect x="12" y="4" width="696" height="66" rx="7" fill="${bg}" stroke="${stroke}"/>
+  <rect x="26" y="21" width="8" height="8" rx="2" fill="${dotFill}"/>
+  <text x="43" y="30" font-family="${FONT_SANS}" font-size="16" font-weight="700" fill="${t.text}" letter-spacing="-0.2">${esc(item.title)}</text>
+  <text x="${metaX}" y="29" text-anchor="end" font-family="${FONT_MONO}" font-size="12" fill="${t.info}" font-weight="600">${esc(item.stack)}${
     item.stars ? `<tspan fill="${t.subtle}"> · </tspan><tspan fill="${t.accent}" font-weight="700">★ ${esc(item.stars)}</tspan>` : ""
   }</text>
-  ${renderKeycap(t, keyX, 11, keyW, item.keyLabel, item.keyVariant)}
-  <text x="33" y="54" font-family="${FONT_SANS}" font-size="13.5" fill="${t.muted}">${esc(item.desc)}</text>
+  ${renderKeycap(t, keyX, 13, keyW, item.keyLabel, item.keyVariant)}
+  <text x="43" y="55" font-family="${FONT_SANS}" font-size="13.5" fill="${t.muted}">${esc(item.desc)}</text>
 </svg>`;
 }
 
@@ -386,12 +394,20 @@ const OSS_ITEMS = [
   },
 ];
 
-function renderOssRow(t, r) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="66" viewBox="0 0 720 66" role="img" aria-label="${esc(r.repo)} — ${esc(r.pr)}">
-  <rect x="0.5" y="0.5" width="719" height="65" rx="7" fill="${t.surface}" stroke="${t.border}"/>
-  <text x="16" y="27" font-family="${FONT_MONO}" font-size="14.5" font-weight="700" fill="${t.text}">${esc(r.repo)} <tspan fill="${t.accent}">↗</tspan></text>
-  ${renderKeycap(t, 668, 10, 34, "↵")}
-  <text x="16" y="50" font-family="${FONT_SANS}" font-size="13.5" fill="${t.muted}">${esc(r.pr)}</text>
+function renderOssRow(t, r, isLast) {
+  const h = isLast ? 78 : 68;
+  const outerPath = isLast
+    ? `<path d="M 0.5 0 L 0.5 ${h - 10.5} Q 0.5 ${h - 0.5} 10.5 ${h - 0.5} L 709.5 ${h - 0.5} Q 719.5 ${h - 0.5} 719.5 ${h - 10.5} L 719.5 0" fill="${t.bg}" stroke="${t.borderStrong}"/>`
+    : `<rect x="0.5" y="0" width="719" height="${h}" fill="${t.bg}"/>
+  <line x1="0.5" y1="0" x2="0.5" y2="${h}" stroke="${t.borderStrong}"/>
+  <line x1="719.5" y1="0" x2="719.5" y2="${h}" stroke="${t.borderStrong}"/>`;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="${h}" viewBox="0 0 720 ${h}" role="img" aria-label="${esc(r.repo)} — ${esc(r.pr)}">
+  ${outerPath}
+  <rect x="12" y="4" width="696" height="60" rx="7" fill="${t.surface}" stroke="${t.border}"/>
+  <text x="26" y="28" font-family="${FONT_MONO}" font-size="14.5" font-weight="700" fill="${t.text}">${esc(r.repo)} <tspan fill="${t.accent}">↗</tspan></text>
+  ${renderKeycap(t, 658, 12, 34, "↵")}
+  <text x="26" y="51" font-family="${FONT_SANS}" font-size="13.5" fill="${t.muted}">${esc(r.pr)}</text>
 </svg>`;
 }
 
@@ -457,25 +473,194 @@ function renderTopLangs(t, topLangs) {
 }
 
 function renderSectionHeader(t, title, subtitle) {
-  const titleWidth = title.length * 8.4 + 16;
-  const subWidth = subtitle ? subtitle.length * 7.2 + 16 : 0;
-  const lineEnd = subtitle ? 720 - subWidth : 720;
-  const lineStart = Math.round(titleWidth + 8);
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="28" viewBox="0 0 720 28" role="img" aria-label="${esc(title)}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="44" viewBox="0 0 720 44" role="img" aria-label="${esc(title)}">
   <style>
-    @keyframes ruleDraw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-    @keyframes dotPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
-    .rule { transform-origin: ${lineStart}px 13.5px; animation: ruleDraw 600ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+    @keyframes dotPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
     .dot { animation: dotPulse 3.2s ease-in-out infinite; }
   </style>
-  <rect class="dot" x="0" y="10" width="6" height="6" rx="1" fill="${t.accent}"/>
-  <text x="14" y="17" font-family="${FONT_MONO}" font-size="12" font-weight="700" fill="${t.text}" letter-spacing="0.9">${esc(title)}</text>
-  <line class="rule" x1="${lineStart}" y1="13.5" x2="${Math.round(lineEnd)}" y2="13.5" stroke="${t.border}"/>
+  <path d="M 0.5 44 L 0.5 10.5 Q 0.5 0.5 10.5 0.5 L 709.5 0.5 Q 719.5 0.5 719.5 10.5 L 719.5 44" fill="${t.bar}" stroke="${t.borderStrong}"/>
+  <line x1="1" y1="38" x2="719" y2="38" stroke="${t.border}"/>
+  <rect x="1" y="38.5" width="718" height="5.5" fill="${t.bg}"/>
+  <rect class="dot" x="16" y="16" width="6" height="6" rx="1" fill="${t.accent}"/>
+  <text x="30" y="23" font-family="${FONT_MONO}" font-size="12" font-weight="700" fill="${t.text}" letter-spacing="0.9">${esc(title)}</text>
   ${
     subtitle
-      ? `<text x="720" y="17" text-anchor="end" font-family="${FONT_MONO}" font-size="11.5" fill="${t.subtle}">${esc(subtitle)}</text>`
+      ? `<text x="702" y="23" text-anchor="end" font-family="${FONT_MONO}" font-size="11.5" fill="${t.subtle}">${esc(subtitle)}</text>`
       : ""
   }
+</svg>`;
+}
+
+function renderSystemPanel(t, icons, topLangs) {
+  const palette = [t.accent, t.info, t.ok, t.muted, t.subtle];
+  const barX = 28;
+  const barW = 664;
+  const gap = 3;
+  const usableW = barW - gap * (topLangs.length - 1);
+  let curX = barX;
+
+  const segments = topLangs
+    .map((lang, i) => {
+      const w =
+        i === topLangs.length - 1
+          ? barX + barW - curX
+          : Math.max(10, Math.round((lang.pct / 100) * usableW));
+      const rect = `<rect x="${curX}" y="302" width="${w}" height="11" rx="2" fill="${palette[i % palette.length]}"/>`;
+      curX += w + gap;
+      return rect;
+    })
+    .join("");
+
+  const colW = Math.floor(barW / topLangs.length);
+  const legend = topLangs
+    .map((lang, i) => {
+      const x = barX + i * colW;
+      return `<rect x="${x}" y="330" width="9" height="9" rx="2" fill="${palette[i % palette.length]}"/>
+      <text x="${x + 15}" y="339" font-family="${FONT_MONO}" font-size="12.5" font-weight="700" fill="${t.text}">${esc(lang.name)}</text>
+      <text x="${x + 15}" y="356" font-family="${FONT_MONO}" font-size="12" fill="${t.muted}">${esc(lang.pct)}%</text>`;
+    })
+    .join("");
+
+  const cards = [
+    {
+      x: 12,
+      y: 50,
+      title: "LANGUAGES, FRONTEND & AI",
+      imgs: [
+        icons.langMain ? { href: icons.langMain, x: 84, y: 92, w: 156, h: 36 } : null,
+        icons.langchain ? { href: icons.langchain, x: 246, y: 92, w: 36, h: 36 } : null,
+      ].filter(Boolean),
+    },
+    {
+      x: 365,
+      y: 50,
+      title: "CLOUD, DATABASES & DEVOPS",
+      imgs: [
+        icons.cloud ? { href: icons.cloud, x: 422, y: 92, w: 230, h: 36 } : null,
+      ].filter(Boolean),
+    },
+    {
+      x: 12,
+      y: 152,
+      title: "DESIGN, 3D & PROTOTYPING",
+      imgs: [
+        icons.designMain ? { href: icons.designMain, x: 102, y: 194, w: 116, h: 36 } : null,
+        icons.photoshop ? { href: icons.photoshop, x: 224, y: 194, w: 36, h: 36 } : null,
+      ].filter(Boolean),
+    },
+    {
+      x: 365,
+      y: 152,
+      title: "WORKFLOW & ENVIRONMENT",
+      imgs: [
+        icons.workflow ? { href: icons.workflow, x: 390, y: 194, w: 294, h: 36 } : null,
+      ].filter(Boolean),
+    },
+  ];
+
+  const stackBody = cards
+    .map((c) => {
+      const cx = c.x + 171.5;
+      const imgs = c.imgs
+        .map(
+          (im) =>
+            `<image href="${im.href}" x="${im.x}" y="${im.y}" width="${im.w}" height="${im.h}" preserveAspectRatio="xMidYMid meet"/>`
+        )
+        .join("");
+      return `<rect x="${c.x}" y="${c.y}" width="343" height="92" rx="7" fill="${t.surface}" stroke="${t.border}"/>
+      <text x="${cx}" y="${c.y + 26}" text-anchor="middle" font-family="${FONT_MONO}" font-size="11" font-weight="700" fill="${t.subtle}" letter-spacing="0.8">${esc(c.title)}</text>
+      ${imgs}`;
+    })
+    .join("");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="388" viewBox="0 0 720 388" role="img" aria-label="System: Tech Stack and Top 5 Languages">
+  <style>
+    @keyframes dotPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    @keyframes barDraw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes sheenSweep { 0%, 62% { transform: translateX(-180px); } 100% { transform: translateX(720px); } }
+    .dot { animation: dotPulse 3.2s ease-in-out infinite; }
+    .bar-wrap { transform-origin: 28px 307px; animation: barDraw 750ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+    .sheen { animation: sheenSweep 4s ease-in-out 0.6s infinite; }
+  </style>
+  <defs>
+    <clipPath id="sysClip"><rect x="0.5" y="0.5" width="719" height="387" rx="10"/></clipPath>
+    <clipPath id="barClip"><rect x="28" y="302" width="664" height="11" rx="2"/></clipPath>
+    <linearGradient id="sheenGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#sysClip)">
+    <rect x="0" y="0" width="720" height="388" fill="${t.bg}"/>
+    <rect x="0" y="0" width="720" height="38" fill="${t.bar}"/>
+    <line x1="0" y1="38" x2="720" y2="38" stroke="${t.border}"/>
+    <rect class="dot" x="16" y="16" width="6" height="6" rx="1" fill="${t.accent}"/>
+    <text x="30" y="23" font-family="${FONT_MONO}" font-size="12" font-weight="700" fill="${t.text}" letter-spacing="0.9">SYSTEM · TECH STACK &amp; LANGUAGES</text>
+    <text x="702" y="23" text-anchor="end" font-family="${FONT_MONO}" font-size="11.5" fill="${t.subtle}">synced daily</text>
+
+    ${stackBody}
+
+    <rect x="12" y="256" width="696" height="118" rx="7" fill="${t.surface}" stroke="${t.border}"/>
+    <text x="28" y="283" font-family="${FONT_MONO}" font-size="12" font-weight="700" fill="${t.subtle}" letter-spacing="0.6">TOP 5 LANGUAGES</text>
+    <text x="692" y="283" text-anchor="end" font-family="${FONT_MONO}" font-size="11.5" fill="${t.muted}">recent repositories · by bytes</text>
+    <g class="bar-wrap">${segments}</g>
+    <g clip-path="url(#barClip)">
+      <rect class="sheen" x="0" y="302" width="160" height="11" fill="url(#sheenGrad)"/>
+    </g>
+    ${legend}
+  </g>
+  <rect x="0.5" y="0.5" width="719" height="387" rx="10" fill="none" stroke="${t.borderStrong}"/>
+</svg>`;
+}
+
+async function loadSnakeInner(mode) {
+  const filename = mode === "dark" ? "github-snake-dark.svg" : "github-snake.svg";
+  const localPath = path.join(OUT_DIR, filename);
+  let raw = null;
+  if (fs.existsSync(localPath)) {
+    raw = fs.readFileSync(localPath, "utf8");
+  } else {
+    try {
+      const res = await fetch(
+        `https://raw.githubusercontent.com/${USERNAME}/${USERNAME}/output/${filename}`
+      );
+      if (res.ok) raw = await res.text();
+    } catch {
+      raw = null;
+    }
+  }
+  if (!raw) return null;
+  const vbMatch = raw.match(/viewBox="([^"]+)"/);
+  const viewBox = vbMatch ? vbMatch[1] : "-16 -32 880 192";
+  const inner = raw
+    .replace(/^[\s\S]*?<svg[^>]*>/i, "")
+    .replace(/<\/svg>\s*$/i, "");
+  return { viewBox, inner };
+}
+
+function renderActivityPanel(t, snake) {
+  const snakeNode = snake
+    ? `<svg x="12" y="46" width="696" height="154" viewBox="${snake.viewBox}" preserveAspectRatio="xMidYMid meet">${snake.inner}</svg>`
+    : `<text x="360" y="130" text-anchor="middle" font-family="${FONT_MONO}" font-size="12" fill="${t.subtle}">Contribution activity syncing…</text>`;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="212" viewBox="0 0 720 212" role="img" aria-label="Contribution Activity">
+  <style>
+    @keyframes dotPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .dot { animation: dotPulse 3.2s ease-in-out infinite; }
+  </style>
+  <defs>
+    <clipPath id="actClip"><rect x="0.5" y="0.5" width="719" height="211" rx="10"/></clipPath>
+  </defs>
+  <g clip-path="url(#actClip)">
+    <rect x="0" y="0" width="720" height="212" fill="${t.bg}"/>
+    <rect x="0" y="0" width="720" height="38" fill="${t.bar}"/>
+    <line x1="0" y1="38" x2="720" y2="38" stroke="${t.border}"/>
+    <rect class="dot" x="16" y="16" width="6" height="6" rx="1" fill="${t.accent}"/>
+    <text x="30" y="23" font-family="${FONT_MONO}" font-size="12" font-weight="700" fill="${t.text}" letter-spacing="0.9">CONTRIBUTION ACTIVITY</text>
+    ${snakeNode}
+  </g>
+  <rect x="0.5" y="0.5" width="719" height="211" rx="10" fill="none" stroke="${t.borderStrong}"/>
 </svg>`;
 }
 
@@ -626,28 +811,31 @@ async function main() {
     },
   ];
 
+  const [snakeDark, snakeLight] = await Promise.all([
+    loadSnakeInner("dark"),
+    loadSnakeInner("light"),
+  ]);
+
   for (const [mode, t] of Object.entries(THEMES)) {
     fs.writeFileSync(
       path.join(OUT_DIR, `hero-${mode}.svg`),
       renderHero(t, stats)
     );
-    for (const item of workItems) {
+    workItems.forEach((item, idx) => {
       fs.writeFileSync(
         path.join(OUT_DIR, `work-${item.id}-${mode}.svg`),
-        renderWorkRow(t, item)
+        renderWorkRow(t, item, idx === workItems.length - 1)
       );
-    }
-    for (const r of OSS_ITEMS) {
+    });
+    OSS_ITEMS.forEach((r, idx) => {
       fs.writeFileSync(
         path.join(OUT_DIR, `oss-${r.id}-${mode}.svg`),
-        renderOssRow(t, r)
+        renderOssRow(t, r, idx === OSS_ITEMS.length - 1)
       );
-    }
+    });
     for (const [id, title, sub] of [
       ["work", "PINNED WORK", "4 items"],
       ["oss", "OPEN-SOURCE CONTRIBUTIONS", "merged community PRs"],
-      ["stack", "SYSTEM · TECH STACK & LANGUAGES", "synced daily"],
-      ["activity", "CONTRIBUTION ACTIVITY", ""],
     ]) {
       fs.writeFileSync(
         path.join(OUT_DIR, `h-${id}-${mode}.svg`),
@@ -655,12 +843,12 @@ async function main() {
       );
     }
     fs.writeFileSync(
-      path.join(OUT_DIR, `stack-${mode}.svg`),
-      renderTechStack(t, stackIcons)
+      path.join(OUT_DIR, `system-${mode}.svg`),
+      renderSystemPanel(t, stackIcons, stats.topLangs)
     );
     fs.writeFileSync(
-      path.join(OUT_DIR, `langs-${mode}.svg`),
-      renderTopLangs(t, stats.topLangs)
+      path.join(OUT_DIR, `activity-${mode}.svg`),
+      renderActivityPanel(t, mode === "dark" ? snakeDark : snakeLight)
     );
     for (const [id, label, kbd] of [
       ["threads", "Threads", "⌘T"],
