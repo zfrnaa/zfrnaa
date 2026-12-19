@@ -20,6 +20,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Prepare dist directory
+        run: mkdir -p dist
+
       - name: Contribution snake grid
         uses: Platane/snk@v3.5.0
         with:
