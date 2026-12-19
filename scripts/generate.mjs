@@ -343,31 +343,23 @@ function renderHero(t, stats) {
 </svg>`;
 }
 
-function renderWorkRow(t, item, isLast) {
-  const h = isLast ? 84 : 74;
+function renderWorkRow(t, item) {
   const bg = item.active ? t.rowActive : t.surface;
   const stroke = item.active ? t.borderStrong : t.border;
   const dotFill = item.dot === "accent" ? t.accent : item.dot === "info" ? t.info : t.subtle;
   const keyW = item.keyVariant === "muted" ? 86 : item.keyVariant === "active" ? 74 : 42;
-  const keyX = 692 - keyW;
-  const metaX = keyX - 12;
+  const keyX = 604 - keyW;
+  const metaX = keyX - 10;
 
-  const outerPath = isLast
-    ? `<path d="M 0.5 0 L 0.5 ${h - 10.5} Q 0.5 ${h - 0.5} 10.5 ${h - 0.5} L 709.5 ${h - 0.5} Q 719.5 ${h - 0.5} 719.5 ${h - 10.5} L 719.5 0" fill="${t.bg}" stroke="${t.borderStrong}"/>`
-    : `<rect x="0.5" y="0" width="719" height="${h}" fill="${t.bg}"/>
-  <line x1="0.5" y1="0" x2="0.5" y2="${h}" stroke="${t.borderStrong}"/>
-  <line x1="719.5" y1="0" x2="719.5" y2="${h}" stroke="${t.borderStrong}"/>`;
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="${h}" viewBox="0 0 720 ${h}" role="img" aria-label="${esc(item.title)}">
-  ${outerPath}
-  <rect x="12" y="4" width="696" height="66" rx="7" fill="${bg}" stroke="${stroke}"/>
-  <rect x="26" y="21" width="8" height="8" rx="2" fill="${dotFill}"/>
-  <text x="43" y="30" font-family="${FONT_SANS}" font-size="16" font-weight="700" fill="${t.text}" letter-spacing="-0.2">${esc(item.title)}</text>
-  <text x="${metaX}" y="29" text-anchor="end" font-family="${FONT_MONO}" font-size="12" fill="${t.info}" font-weight="600">${esc(item.stack)}${
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="620" height="78" viewBox="0 0 620 78" role="img" aria-label="${esc(item.title)}">
+  <rect x="0.5" y="0.5" width="619" height="77" rx="8" fill="${bg}" stroke="${stroke}"/>
+  <rect x="16" y="20" width="8" height="8" rx="2" fill="${dotFill}"/>
+  <text x="33" y="30" font-family="${FONT_SANS}" font-size="17.5" font-weight="700" fill="${t.text}" letter-spacing="-0.2">${esc(item.title)}</text>
+  <text x="${metaX}" y="29" text-anchor="end" font-family="${FONT_MONO}" font-size="12.5" fill="${t.info}" font-weight="600">${esc(item.stack)}${
     item.stars ? `<tspan fill="${t.subtle}"> · </tspan><tspan fill="${t.accent}" font-weight="700">★ ${esc(item.stars)}</tspan>` : ""
   }</text>
-  ${renderKeycap(t, keyX, 13, keyW, item.keyLabel, item.keyVariant)}
-  <text x="43" y="55" font-family="${FONT_SANS}" font-size="13.5" fill="${t.muted}">${esc(item.desc)}</text>
+  ${renderKeycap(t, keyX, 12, keyW, item.keyLabel, item.keyVariant)}
+  <text x="33" y="59" font-family="${FONT_SANS}" font-size="14.5" fill="${t.muted}">${esc(item.desc)}</text>
 </svg>`;
 }
 
@@ -375,39 +367,31 @@ const OSS_ITEMS = [
   {
     id: "look",
     repo: "kunkka19xx/look",
-    pr: "feat(gpui): inline preview actions & Run as administrator (Ctrl+Shift+Enter)",
+    pr: "feat(gpui): inline preview actions & Run as administrator",
   },
   {
     id: "lookbook",
     repo: "kunkka19xx/lookbook",
-    pr: "feat(timezone): add Windows support and clock mode to bin/timezone",
+    pr: "feat(timezone): add Windows support & clock mode to bin/timezone",
   },
   {
     id: "pasarmalam",
     repo: "muazhazali/caripasarmalam",
-    pr: "PasarMalam.app — map UX, direction chooser & navigation for 1,000+ Malaysian night markets",
+    pr: "PasarMalam.app — map UX, direction chooser & 1,000+ markets",
   },
   {
     id: "skills-icons",
     repo: "syvixor/skills-icons",
-    pr: "docs: add Bahasa Melayu (Malay) translation for community documentation",
+    pr: "docs: add Bahasa Melayu (Malay) community documentation",
   },
 ];
 
-function renderOssRow(t, r, isLast) {
-  const h = isLast ? 78 : 68;
-  const outerPath = isLast
-    ? `<path d="M 0.5 0 L 0.5 ${h - 10.5} Q 0.5 ${h - 0.5} 10.5 ${h - 0.5} L 709.5 ${h - 0.5} Q 719.5 ${h - 0.5} 719.5 ${h - 10.5} L 719.5 0" fill="${t.bg}" stroke="${t.borderStrong}"/>`
-    : `<rect x="0.5" y="0" width="719" height="${h}" fill="${t.bg}"/>
-  <line x1="0.5" y1="0" x2="0.5" y2="${h}" stroke="${t.borderStrong}"/>
-  <line x1="719.5" y1="0" x2="719.5" y2="${h}" stroke="${t.borderStrong}"/>`;
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="${h}" viewBox="0 0 720 ${h}" role="img" aria-label="${esc(r.repo)} — ${esc(r.pr)}">
-  ${outerPath}
-  <rect x="12" y="4" width="696" height="60" rx="7" fill="${t.surface}" stroke="${t.border}"/>
-  <text x="26" y="28" font-family="${FONT_MONO}" font-size="14.5" font-weight="700" fill="${t.text}">${esc(r.repo)} <tspan fill="${t.accent}">↗</tspan></text>
-  ${renderKeycap(t, 658, 12, 34, "↵")}
-  <text x="26" y="51" font-family="${FONT_SANS}" font-size="13.5" fill="${t.muted}">${esc(r.pr)}</text>
+function renderOssRow(t, r) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="620" height="72" viewBox="0 0 620 72" role="img" aria-label="${esc(r.repo)} — ${esc(r.pr)}">
+  <rect x="0.5" y="0.5" width="619" height="71" rx="8" fill="${t.surface}" stroke="${t.border}"/>
+  <text x="16" y="29" font-family="${FONT_MONO}" font-size="15.5" font-weight="700" fill="${t.text}">${esc(r.repo)} <tspan fill="${t.accent}">↗</tspan></text>
+  ${renderKeycap(t, 570, 11, 34, "↵")}
+  <text x="16" y="55" font-family="${FONT_SANS}" font-size="14.5" fill="${t.muted}">${esc(r.pr)}</text>
 </svg>`;
 }
 
@@ -473,19 +457,17 @@ function renderTopLangs(t, topLangs) {
 }
 
 function renderSectionHeader(t, title, subtitle) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="44" viewBox="0 0 720 44" role="img" aria-label="${esc(title)}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="620" height="38" viewBox="0 0 620 38" role="img" aria-label="${esc(title)}">
   <style>
     @keyframes dotPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
     .dot { animation: dotPulse 3.2s ease-in-out infinite; }
   </style>
-  <path d="M 0.5 44 L 0.5 10.5 Q 0.5 0.5 10.5 0.5 L 709.5 0.5 Q 719.5 0.5 719.5 10.5 L 719.5 44" fill="${t.bar}" stroke="${t.borderStrong}"/>
-  <line x1="1" y1="38" x2="719" y2="38" stroke="${t.border}"/>
-  <rect x="1" y="38.5" width="718" height="5.5" fill="${t.bg}"/>
+  <rect x="0.5" y="0.5" width="619" height="37" rx="8" fill="${t.bar}" stroke="${t.borderStrong}"/>
   <rect class="dot" x="16" y="16" width="6" height="6" rx="1" fill="${t.accent}"/>
-  <text x="30" y="23" font-family="${FONT_MONO}" font-size="12" font-weight="700" fill="${t.text}" letter-spacing="0.9">${esc(title)}</text>
+  <text x="30" y="23" font-family="${FONT_MONO}" font-size="13" font-weight="700" fill="${t.text}" letter-spacing="0.8">${esc(title)}</text>
   ${
     subtitle
-      ? `<text x="702" y="23" text-anchor="end" font-family="${FONT_MONO}" font-size="11.5" fill="${t.subtle}">${esc(subtitle)}</text>`
+      ? `<text x="604" y="23" text-anchor="end" font-family="${FONT_MONO}" font-size="12" fill="${t.subtle}">${esc(subtitle)}</text>`
       : ""
   }
 </svg>`;
@@ -768,7 +750,7 @@ async function main() {
     {
       id: "deskpilot",
       title: "DeskPilot Agent",
-      desc: "Autonomous desktop & workspace orchestrator for diagnostics, triage & LangGraph workflows.",
+      desc: "Autonomous desktop orchestrator for diagnostics, triage & LangGraph.",
       stack: "Python · LangGraph",
       stars: stats.starsDeskPilot,
       keyLabel: "↵ Open",
@@ -779,8 +761,8 @@ async function main() {
     {
       id: "5g",
       title: "Enterprise 5G Visualizer",
-      desc: "Automated telecom mediation data pipelines & interactive geospatial node dashboards.",
-      stack: "Java · PostgreSQL · Leaflet",
+      desc: "Telecom mediation data pipelines & geospatial node dashboards.",
+      stack: "Java · Leaflet",
       stars: null,
       keyLabel: "ENTERPRISE",
       keyVariant: "muted",
@@ -790,8 +772,8 @@ async function main() {
     {
       id: "myuthm",
       title: "MyUTHM & TVET Ecosystem",
-      desc: "Digitized academic QA workflows across 100+ courses & led mobile IA / UX overhaul.",
-      stack: "React · Flutter · Figma",
+      desc: "Digitized QA across 100+ courses & mobile IA / UX overhaul.",
+      stack: "React · Flutter",
       stars: null,
       keyLabel: "INTERNAL",
       keyVariant: "muted",
@@ -801,8 +783,8 @@ async function main() {
     {
       id: "kursus",
       title: "Kursus Git & GitHub (BM)",
-      desc: "Interactive 9-chapter Bahasa Melayu Git guide for IT students + portfolio templates & PDF.",
-      stack: "HTML · Open Education",
+      desc: "9-chapter Bahasa Melayu Git guide for IT students + PDF cheatsheet.",
+      stack: "Open Education",
       stars: stats.starsKursus,
       keyLabel: "⌘4",
       keyVariant: "default",
