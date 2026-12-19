@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="78" viewBox="0 0 620 78" role="img" aria-label="Kursus Git &amp; GitHub (BM)">
+  <rect x="0.5" y="0.5" width="619" height="77" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+  <rect x="16" y="20" width="8" height="8" rx="2" fill="#0284c7"/>
+  <text x="33" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="17.5" font-weight="700" fill="#1f2328" letter-spacing="-0.2">Kursus Git &amp; GitHub (BM)</text>
+  <text x="552" y="29" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#0284c7" font-weight="600">Open Education<tspan fill="#59636e"> · </tspan><tspan fill="#d97706" font-weight="700">★ 7</tspan></text>
+  <g>
+    <rect x="562" y="13.5" width="42" height="24" rx="5" fill="#bfc7d0"/>
+    <rect x="562" y="12" width="42" height="24" rx="5" fill="#ffffff" stroke="#bfc7d0"/>
+    <text x="583" y="28" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" fill="#424a53">⌘4</text>
+  </g>
+  <text x="33" y="59" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="14.5" fill="#424a53">9-chapter Bahasa Melayu Git guide for IT students + PDF cheatsheet.</text>
+</svg>
