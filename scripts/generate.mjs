@@ -479,6 +479,93 @@ function renderSectionHeader(t, title, subtitle) {
 </svg>`;
 }
 
+async function fetchDataUri(url) {
+  try {
+    const res = await fetch(url, {
+      headers: { "User-Agent": "zfrnaa-profile-generator" },
+    });
+    if (!res.ok) return null;
+    const contentType = res.headers.get("content-type") || "image/svg+xml";
+    const mime = contentType.split(";")[0].trim();
+    const buf = Buffer.from(await res.arrayBuffer());
+    return `data:${mime};base64,${buf.toString("base64")}`;
+  } catch {
+    return null;
+  }
+}
+
+async function fetchStackIcons() {
+  const [langMain, langchain, cloud, designMain, photoshop, workflow] =
+    await Promise.all([
+      fetchDataUri("https://skillicons.dev/icons?i=ts,react,python,flutter"),
+      fetchDataUri("https://skills.syvixor.com/api/icons?i=langchain&perline=12&radius=40"),
+      fetchDataUri("https://skillicons.dev/icons?i=azure,gcp,docker,githubactions,postgres,mysql"),
+      fetchDataUri("https://skillicons.dev/icons?i=figma,blender,unreal"),
+      fetchDataUri("https://skills.syvixor.com/api/icons?i=adobephotoshop&perline=12&radius=40"),
+      fetchDataUri("https://skills.syvixor.com/api/icons?i=neovim,ollama,microsoftpowerautomate,gsap,davinciresolve,archlinux,googleantigravity,notion&perline=12&radius=40"),
+    ]);
+  return { langMain, langchain, cloud, designMain, photoshop, workflow };
+}
+
+function renderTechStack(t, icons) {
+  // 2x2 grid of 354x94 rounded cards inside 720x200
+  const cards = [
+    {
+      x: 0.5,
+      y: 0.5,
+      title: "LANGUAGES, FRONTEND & AI",
+      imgs: [
+        icons.langMain ? { href: icons.langMain, x: 76, y: 42, w: 160, h: 36 } : null,
+        icons.langchain ? { href: icons.langchain, x: 242, y: 42, w: 36, h: 36 } : null,
+      ].filter(Boolean),
+    },
+    {
+      x: 365.5,
+      y: 0.5,
+      title: "CLOUD, DATABASES & DEVOPS",
+      imgs: [
+        icons.cloud ? { href: icons.cloud, x: 422, y: 42, w: 240, h: 36 } : null,
+      ].filter(Boolean),
+    },
+    {
+      x: 0.5,
+      y: 105.5,
+      title: "DESIGN, 3D & PROTOTYPING",
+      imgs: [
+        icons.designMain ? { href: icons.designMain, x: 96, y: 147, w: 120, h: 36 } : null,
+        icons.photoshop ? { href: icons.photoshop, x: 222, y: 147, w: 36, h: 36 } : null,
+      ].filter(Boolean),
+    },
+    {
+      x: 365.5,
+      y: 105.5,
+      title: "WORKFLOW & ENVIRONMENT",
+      imgs: [
+        icons.workflow ? { href: icons.workflow, x: 392, y: 147, w: 300, h: 36 } : null,
+      ].filter(Boolean),
+    },
+  ];
+
+  const body = cards
+    .map((c) => {
+      const cx = c.x + 177;
+      const imgs = c.imgs
+        .map(
+          (im) =>
+            `<image href="${im.href}" x="${im.x}" y="${im.y}" width="${im.w}" height="${im.h}" preserveAspectRatio="xMidYMid meet"/>`
+        )
+        .join("");
+      return `<rect x="${c.x}" y="${c.y}" width="354" height="94" rx="7" fill="${t.surface}" stroke="${t.border}"/>
+      <text x="${cx}" y="${c.y + 26}" text-anchor="middle" font-family="${FONT_MONO}" font-size="11" font-weight="700" fill="${t.subtle}" letter-spacing="0.8">${esc(c.title)}</text>
+      ${imgs}`;
+    })
+    .join("");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="200" viewBox="0 0 720 200" role="img" aria-label="Tech Stack">
+  ${body}
+</svg>`;
+}
+
 function renderLinkTile(t, label, shortcut) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="48" viewBox="0 0 240 48" role="img" aria-label="${esc(label)}">
   <rect x="0.5" y="0.5" width="239" height="47" rx="7" fill="${t.bar}" stroke="${t.borderStrong}"/>
@@ -488,7 +575,10 @@ function renderLinkTile(t, label, shortcut) {
 }
 
 async function main() {
-  const stats = await fetchStats();
+  const [stats, stackIcons] = await Promise.all([
+    fetchStats(),
+    fetchStackIcons(),
+  ]);
   const workItems = [
     {
       id: "deskpilot",
@@ -564,6 +654,10 @@ async function main() {
         renderSectionHeader(t, title, sub)
       );
     }
+    fs.writeFileSync(
+      path.join(OUT_DIR, `stack-${mode}.svg`),
+      renderTechStack(t, stackIcons)
+    );
     fs.writeFileSync(
       path.join(OUT_DIR, `langs-${mode}.svg`),
       renderTopLangs(t, stats.topLangs)

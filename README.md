@@ -36,52 +36,10 @@
   <img src="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/h-stack-light.svg" alt="Tech Stack & Languages" width="100%" />
 </picture>
 
-</div>
-
-<table>
-<tr>
-<td width="50%" align="center" valign="top">
-
-**Languages, Frontend & Agentic AI**
-
-<a href="https://skillicons.dev">
-  <img src="https://skillicons.dev/icons?i=ts,react,python,flutter" alt="Languages and Frameworks" />
-</a>
-<img src="https://skills.syvixor.com/api/icons?i=langchain&perline=12&radius=40" alt="LangChain" />
-
-</td>
-<td width="50%" align="center" valign="top">
-
-**Cloud, Databases & DevOps**
-
-<a href="https://skillicons.dev">
-  <img src="https://skillicons.dev/icons?i=azure,gcp,docker,githubactions,postgres,mysql" alt="Cloud, Databases and DevOps" />
-</a>
-
-</td>
-</tr>
-<tr>
-<td width="50%" align="center" valign="top">
-
-**Design, 3D & Prototyping**
-
-<a href="https://skillicons.dev">
-  <img src="https://skillicons.dev/icons?i=figma,blender,unreal" alt="Design and 3D" />
-</a>
-<img src="https://skills.syvixor.com/api/icons?i=adobephotoshop&perline=12&radius=40" alt="Photoshop" />
-
-</td>
-<td width="50%" align="center" valign="top">
-
-**Workflow, Environment & Tools**
-
-<img src="https://skills.syvixor.com/api/icons?i=neovim,ollama,microsoftpowerautomate,gsap,davinciresolve,archlinux,googleantigravity,notion&perline=12&radius=40" alt="Tools and Workflow" />
-
-</td>
-</tr>
-</table>
-
-<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/stack-dark.svg" />
+  <img src="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/stack-light.svg" alt="Tech Stack" width="100%" />
+</picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/langs-dark.svg" />
