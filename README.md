@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/hero-dark.svg" />
-  <img src="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/hero-light.svg" alt="Rann (@zfrnaa) — Software AI Engineer & UI/UX Designer" width="100%" />
+  <img src="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/hero-light.svg" alt="Rann (@zfrnaa) — AI Product Engineer & UI/UX Designer" width="100%" />
 </picture>
 
 </div>
@@ -11,12 +11,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/h-work-dark.svg" />
-  <img src="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/h-work-light.svg" alt="Selected Work" width="100%" />
+  <img src="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/h-work-light.svg" alt="Pinned Work" width="100%" />
 </picture>
 
-<a href="https://github.com/zfrnaa/deskpilot-agent"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/work-deskpilot-dark.svg" /><img src="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/work-deskpilot-light.svg" alt="DeskPilot Agent" width="49%" /></picture></a>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/work-5g-dark.svg" /><img src="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/work-5g-light.svg" alt="Enterprise 5G Visualizer" width="49%" /></picture>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/work-myuthm-dark.svg" /><img src="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/work-myuthm-light.svg" alt="MyUTHM & TVET Ecosystem" width="49%" /></picture>&nbsp;<a href="https://github.com/zfrnaa/kursus-git-github"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/work-kursus-dark.svg" /><img src="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/work-kursus-light.svg" alt="Kursus Git & GitHub (BM)" width="49%" /></picture></a>
+<a href="https://github.com/zfrnaa/deskpilot-agent"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/work-deskpilot-dark.svg" /><img src="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/work-deskpilot-light.svg" alt="DeskPilot Agent" width="100%" /></picture></a><br/><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/work-5g-dark.svg" /><img src="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/work-5g-light.svg" alt="Enterprise 5G Visualizer" width="100%" /></picture><br/><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/work-myuthm-dark.svg" /><img src="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/work-myuthm-light.svg" alt="MyUTHM & TVET Ecosystem" width="100%" /></picture><br/><a href="https://github.com/zfrnaa/kursus-git-github"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/work-kursus-dark.svg" /><img src="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/work-kursus-light.svg" alt="Kursus Git & GitHub (BM)" width="100%" /></picture></a>
 
 </div>
 
@@ -35,7 +33,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/h-stack-dark.svg" />
-  <img src="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/h-stack-light.svg" alt="Tech Stack" width="100%" />
+  <img src="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/h-stack-light.svg" alt="Tech Stack & Languages" width="100%" />
 </picture>
 
 </div>
@@ -106,4 +104,4 @@
 
 </div>
 
-<p align="center"><a href="https://www.threads.net/@rann.404"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/link-threads-dark.svg" /><img src="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/link-threads-light.svg" alt="Threads" width="33.3%" /></picture></a><a href="mailto:frantajudin@outlook.my"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/link-email-dark.svg" /><img src="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/link-email-light.svg" alt="Email" width="33.3%" /></picture></a><a href="https://rannz.rannzaf.workers.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/link-portfolio-dark.svg" /><img src="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/link-portfolio-light.svg" alt="Portfolio" width="33.3%" /></picture></a></p>
+<p align="center"><a href="https://www.threads.net/@ranngrafik"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/link-threads-dark.svg" /><img src="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/link-threads-light.svg" alt="Threads" width="33%" /></picture></a>&nbsp;<a href="mailto:frantajudin@outlook.my"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/link-email-dark.svg" /><img src="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/link-email-light.svg" alt="Email" width="33%" /></picture></a>&nbsp;<a href="https://github.com/zfrnaa/portfolio-site"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/link-portfolio-dark.svg" /><img src="https://raw.githubusercontent.com/zfrnaa/zfrnaa/output/link-portfolio-light.svg" alt="Portfolio" width="33%" /></picture></a></p>
